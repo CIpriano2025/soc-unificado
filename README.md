@@ -1,155 +1,207 @@
-# SOC V2.0 — Modular Lightweight Security Operations Center
+# SOC V2.0 — Security Operations Center Profissional por ~$20/mês
 
-Modular, lightweight and **100% deterministic** for bare-metal environments. No AI in security decisions.
+**Proteja sua rede com um SOC completo, leve e 100% determinístico.**  
+Sem IA em decisões de segurança. Sem Docker. Sem dependências pesadas. ~200MB de RAM.
 
 ```
-Tests: Go 30/30 ✅ | Python 86/86 ✅ | Total 116 ✅
-Server: 7 services ✅ | Loki + Vector ativo ✅
-Sigma rules: 87 ✅ | Rate limit: 30 req/s/IP ✅
+✅ 141 testes automatizados passando
+✅ 87 regras Sigma com 1 correlação
+✅ 7 serviços systemd com hardening
+✅ Rate limit: 30 req/s/IP | UFW firewall
+✅ Approval gate: evita bloqueios acidentais
+✅ Windows + Linux: coleta de logs nativa
+✅ Pronto para produção em 2 minutos
 ```
+
+---
+
+## Para quem é isso?
+
+- **MSPs** que precisam oferecer SOC para múltiplos clientes sem custo de licença
+- **Empresas** que querem um SOC próprio sem gastar R$ 50k/mês em Splunk
+- **Profissionais de segurança** que querem visibilidade real sem caixa-preta de IA
+- **Homelabers** que montam o próprio SOC em casa
+
+---
+
+## Diferencial competitivo
+
+| | SOC V2.0 | Wazuh | Splunk | Elastic SIEM |
+|---|---|---|---|---|
+| **Decisões de segurança** | ✅ IF/ELSE (previsível) | ❌ AI/ML | ❌ AI/ML | ❌ AI/ML |
+| **RAM** | ~200MB | ~2-4GB | ~8GB+ | ~4-8GB |
+| **Dependências** | 2 libs (~250KB) | 50+ | 500+ | 200+ |
+| **Deploy** | systemd (1 comando) | Docker/K8s | Docker/K8s | Docker/K8s |
+| **Approval gate** | ✅ Nativo | ❌ Custom | ❌ Custom | ❌ Custom |
+| **Custo mensal** | ~$20 (VM) | ~$200 (VM) | ~$2.000+ | ~$500+ |
+| **Licença** | MIT (grátis) | ELv2 (restrito) | Proprietária | Elastic (restrito) |
+
+---
 
 ## Stack
 
-| Layer | Technology | Dependencies |
-|-------|-----------|-------------|
-| **Collection** | Go 1.21+ (stdlib) | **0** |
+| Camada | Tecnologia | Dependências |
+|--------|-----------|-------------|
+| **Coleta** | Go 1.21+ (stdlib) | **0** |
 | **Pipeline** | Vector + VRL | — |
-| **Storage** | Loki + Redis | — |
+| **Armazenamento** | Loki | — |
 | **API** | Go 1.21+ (stdlib + google/uuid) | **1** |
-| **Detection** | Python 3.11+ (stdlib + PyYAML) | **1** |
-| **Visualization** | Grafana | — |
-| **Total external dependencies** | | **2** (~250KB) |
+| **Detecção** | Python 3.11+ (stdlib + PyYAML) | **1** |
+| **Visualização** | Grafana | — |
+| **Total** | | **2** (~250KB) |
 
-## Pipeline
+---
+
+## Como o pipeline funciona
 
 ```
-syslog → Agent Go → POST :8080 → Vector (Loki)
-                                                ↓
-                                         Detection Engine (87 Sigma rules + correlator)
-                                                ↓
-                                         Core API Go (:8090) → Playbooks (approval gate) → iptables/WinRM
+Windows/Linux ──► Agent Go ──► Vector (:8080) ──► Loki
+                                                     │
+                                              Detection Engine
+                                              (87 Sigma rules)
+                                                     │
+                                              Core API (:8090)
+                                                     │
+                                              Playbook (approval gate)
+                                                     │
+                                         iptables / WinRM (bloqueio)
 ```
 
-## Why SOC V2.0
+---
 
-| Feature | SOC V2.0 | Competitors (Wazuh, Splunk, Elastic) |
-|---------|----------|--------------------------------------|
-| **Security decisions** | 100% IF/ELSE, no AI | AI black-box |
-| **Dependencies** | 2 libs (~250KB) | 50-500+ |
-| **RAM usage** | ~200MB | ~2-8GB |
-| **Deploy** | systemd (1 command) | Docker/K8s |
-| **Approval gate** | Built-in | Custom or none |
-| **Cost** | ~$20/month (VM) | ~$2k-10k/month |
-| **Storage** | Loki (open source) | OpenSearch/ES (paid tiers) |
-| **Registries** | Local SQLite + JSON file | ELK stack |
+## Instalação Rápida
 
-## Services (systemd)
-
-| Service | Port | Function | Status |
-|---------|------|----------|--------|
-| `soc-core-api` | 8090 | REST API + rate limit + healthcheck | ✅ |
-| `soc-agent` | — | Log collection (Linux/Win) | ✅ |
-| `vector` | 8080 | ECS pipeline → Loki | ✅ |
-| `soc-detection` | — | 87 Sigma rules + Loki reader + correlator | ✅ |
-| `soc-playbook` | — | Auto-block with approval gate | ✅ |
-| `loki` | 3100 | Log storage | ✅ |
-| `grafana-server` | 3000 | Dashboards (optional) | ✅ |
-
-## Security
-
-- **UFW active**: SSH(22) and API(8090) exposed. Vector, Loki, Redis on localhost
-- **Rate limit**: 30 req/s/IP on Core API
-- **Approval gate**: critical alerts go to `pending_approval`
-- **Auto-approve**: `reverse_shell`, `ssh_brute_force` (high confidence)
-- **No AI**: no security decisions use AI/LLM
-- **Auth**: Bearer token (`SOC_API_KEY`)
-- **Memory limits**: all services capped at 200MB via systemd MemoryMax
-
-## Quick Start
+### Servidor Linux (Debian 12+)
 
 ```bash
-# 1. Deploy on Debian server
-./scripts/setup.sh --server http://localhost:8090
+# 1. Conecte-se como root no servidor
+ssh root@SEU_SERVIDOR
 
-# 2. Check services
-ssh user@host "systemctl status soc-*"
+# 2. Instale o git e clone
+apt update && apt install -y git
+git clone https://github.com/Cipriano2025/soc-unificado.git /opt/soc
 
-# 3. Healthcheck
-curl http://host:8090/api/v1/health
+# 3. Execute o setup automático
+cd /opt/soc && bash scripts/setup.sh
+```
 
-# 4. List alertas
+O setup.sh faz tudo automaticamente:
+
+| Passo | O que instala |
+|-------|--------------|
+| 1 | Pacotes base (curl, wget, python3, ufw) |
+| 2 | Loki (armazenamento de logs) |
+| 3 | Vector (coleta e pipeline) |
+| 4 | Grafana (dashboard opcional) |
+| 5 | Cria diretórios e copia binários |
+| 6 | Configura UFW (firewall) |
+| 7 | Cria 7 serviços systemd com hardening |
+| 8 | Inicia tudo e faz healthcheck |
+
+### Agente Windows
+
+No Windows, o agente coleta logs do sistema, Event Viewer e Sysmon e envia para o servidor SOC.
+
+```powershell
+# 1. Baixe o agente do repositório
+Invoke-WebRequest -Uri "https://github.com/Cipriano2025/soc-unificado/raw/main/agent-go/soc-agent-windows-amd64.exe" -OutFile "$env:TEMP\soc-agent.exe"
+
+# 2. Execute a instalação
+powershell -ExecutionPolicy Bypass -File scripts\install-windows-agent.ps1 -Server http://SEU_SERVIDOR:8090
+```
+
+**Ou compile manualmente com Go:**
+```powershell
+# No Windows com Go instalado
+cd agent-go
+$env:GOOS="windows"; $env:GOARCH="amd64"
+go build -o soc-agent-windows.exe .
+.\soc-agent-windows.exe --server http://SEU_SERVIDOR:8090
+```
+
+---
+
+## Após a instalação: verifique
+
+```bash
+# Status de todos os serviços
+systemctl status soc-*
+
+# Healthcheck
+curl http://localhost:8090/api/v1/health
+
+# Listar alertas novos
 curl -H "Authorization: Bearer $SOC_API_KEY" \
-     http://host:8090/api/v1/alerts?status=new
+     http://localhost:8090/api/v1/alerts?status=new
+
+# Acessar dashboard Web
+# Abra no navegador: http://SEU_SERVIDOR:8090
 ```
 
-## Tests
+---
+
+## Regras Sigma (87 ativas)
+
+| Regra | Severidade | Bloqueio |
+|-------|-----------|----------|
+| `reverse_shell` | critical | ✅ Automático |
+| `ssh_brute_force` | high | ✅ Automático |
+| `data_exfiltration` | critical | ❌ Aprovação |
+| `dns_tunneling` | high | ❌ Aprovação |
+| `lateral_movement` | high | ❌ Aprovação |
+| `malicious_powershell` | high | ❌ Aprovação |
+| `privilege_escalation_suid` | high | ❌ Aprovação |
+| `root_login` | high | ❌ Aprovação |
+| `web_sqli` | critical | ❌ Aprovação |
+| `log4shell_attempt` | critical | ❌ Aprovação |
+| `malware_download` | critical | ❌ Aprovação |
+| `credential_dump` | critical | ❌ Aprovação |
+| **Correlação**: `multiple_ssh_failures` | critical | ✅ Automático (5+ em 300s) |
+| *+74 regras complementares (MITRE ATT&CK)* | média-alta | ❌ Aprovação |
+
+---
+
+## Segurança
+
+- **UFW firewall**: só SSH(22) e API(8090) expostos
+- **Rate limit**: 30 requisições/s por IP
+- **Approval gate**: alertas críticos vão para `pending_approval` — só bloqueia com OK humano
+- **Auto-approve**: `reverse_shell` e `ssh_brute_force` (alta confiança, baixo falso-positivo)
+- **Zero IA**: nenhuma decisão de segurança usa inteligência artificial
+- **Auth**: Bearer token (`SOC_API_KEY`) em todas as requisições
+- **Memory limits**: todos os serviços limitados a 200MB via systemd
+
+---
+
+## Comandos úteis
 
 ```bash
-# Go — 30 tests
-cd agent-go && go test ./... -v
-cd core-api-go && go test ./... -v
+# Logs em tempo real
+journalctl -u soc-detection -f
 
-# Python — 86 tests
-cd automation-python && python -m pytest -v
+# Aprovar bloqueio manualmente
+curl -X POST -H "Authorization: Bearer $SOC_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"approve_block","approved_by":"analista"}' \
+  http://localhost:8090/api/v1/alerts/ALERT_ID/action
 
-# Security audit
-python scripts/skill-auditor.py .opencode/skills/
-python scripts/audit-report.py
+# Remover tudo (rollback)
+bash scripts/uninstall.sh --purge
 ```
 
-## CI/CD
+---
 
-Two GitHub Actions workflows in `.github/workflows/`:
+## Documentação
 
-| Workflow | Trigger | Action |
-|----------|---------|--------|
-| `ci.yml` | Push/PR to main | Go vet/build/test, Python ruff/pytest, golangci-lint, audit |
-| `deploy.yml` | Manual (workflow_dispatch) | Cross-compile Go → SCP → systemd restart |
+| Arquivo | O que contém |
+|---------|-------------|
+| `CONTRACTS.md` | Schemas de dados e contratos de integração |
+| `infra/RUNBOOK.md` | Runbook de operação para o cliente |
+| `docs/DOD.md` | Definition of Done do projeto |
+| `AGENTS.md` | Regras para agentes IA |
 
-*Requires GitHub secrets: `DEPLOY_SSH_HOST`, `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY`, `SOC_API_KEY`*
 
-## Sigma Rules (87 ativos + 1 correlacao)
+## Licença
 
-| Rule | Severity | Auto-block |
-|------|----------|------------|
-| `reverse_shell` | critical | ✅ Yes |
-| `ssh_brute_force` | high | ✅ Yes |
-| `data_exfiltration` | critical | ❌ Approval |
-| `dns_tunneling` | high | ❌ Approval |
-| `lateral_movement` | high | ❌ Approval |
-| `malicious_powershell` | high | ❌ Approval |
-| `privilege_escalation_suid` | high | ❌ Approval |
-| `root_login` | high | ❌ Approval |
-| `sudo_escalation` | medium | ❌ Approval |
-| `service_failure` | medium | ❌ Approval |
-| `cron_job_modification` | high | ❌ Approval |
-| `port_scan` | medium | ❌ Approval |
-| `firewall_change` | medium | ❌ Approval |
-| `malware_download` | critical | ❌ Approval |
-| `web_sqli` | critical | ❌ Approval |
-| `log4shell_attempt` | critical | ❌ Approval |
-| `ssh_key_backdoor` | high | ❌ Approval |
-| `credential_dump` | critical | ❌ Approval |
-| `network_scan` | medium | ❌ Approval |
-| `windows_group_change` | high | ❌ Approval |
-| `windows_new_user` | medium | ❌ Approval |
-| `scheduled_task_create` | high | ❌ Approval |
-| `registry_persistence` | high | ❌ Approval |
-| `clear_traces` | high | ❌ Approval |
-| `web_path_traversal` | medium | ❌ Approval |
-| **Correlation**: `multiple_ssh_failures` | critical | ✅ Yes (5+ in 300s) |
-| *+62 regras complementares (sysmon, auditd, registry, etc)* | — | — |
-
-## Documentation
-
-- `docs/CONSTITUTION.md` — Project rules
-- `docs/DOD.md` — Definition of Done
-- `docs/PLANO_REORGANIZACAO.md` — Development plan
-- `CONTRACTS.md` — Module schemas and contracts
-- `AGENTS.md` — AI agent rules (auto-load OpenCode)
-- `infra/RUNBOOK.md` — Operations runbook
-- `Acompanhamento/Acompanhamento IA/HUD.md` — Executive status
-
-## License
-
-MIT — Open Source from the first commit.
+MIT — Aberto desde o primeiro commit.
+Use, venda, modifique. Sem amarras.
