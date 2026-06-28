@@ -1,0 +1,18 @@
+author: SOC V2.0
+description: Detects files with double extensions used to hide real type
+detection:
+  condition: selection
+  selection:
+    path|re: .*\\.(pdf|doc|docx|xls|xlsx|ppt|pptx|txt|jpg|png|gif)\\.(exe|scr|bat|cmd|ps1|vbs|js)
+falsepositives:
+- None known
+id: c3d4e5f6-a7b8-9012-cdef-123456789012
+level: high
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1027
+title: Obfuscated Files - Double Extension

@@ -1,0 +1,3 @@
+{"timestamp": "2026-06-28T17:35:12.972078+00:00", "model": "deepseek-ai/deepseek-v4-flash", "task": "summarize_alert", "tokens_input": 36, "tokens_cache_hit": 0, "tokens_output": 10, "cost_usd": 8e-06, "elapsed_s": 17.38, "cache_ratio": 0.0}
+{"timestamp": "2026-06-28T17:44:37.574295+00:00", "model": "deepseek-chat", "task": "summarize_alert", "tokens_input": 55, "tokens_cache_hit": 0, "tokens_output": 66, "cost_usd": 2.6e-05, "elapsed_s": 10.56, "cache_ratio": 0.0}
+{"timestamp": "2026-06-28T17:44:39.633726+00:00", "model": "deepseek-chat", "task": "summarize_alert", "tokens_input": 51, "tokens_cache_hit": 0, "tokens_output": 65, "cost_usd": 2.5e-05, "elapsed_s": 2.06, "cache_ratio": 0.0}

@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (?i)(?:curl|wget|nc|netcat).*(?:POST|put|upload|exfil|outbound)|(?:scp|rsync)\\s+.*\\d+\\.\\d+\\.\\d+\\.\\d+:|data.*(?:exfil|vazado|leak)|large.*(?:outbound|upload|transfer)
+name: data_exfiltration
+severity: critical
+source: sigma

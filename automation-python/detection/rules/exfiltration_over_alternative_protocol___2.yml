@@ -1,0 +1,25 @@
+author: SOC V2.0
+description: Detects large data POST requests
+detection:
+  condition: selection
+  selection:
+    bytes|re: '[0-9]{7,}'
+    exe|contains|all:
+    - curl
+    - wget
+    - python
+    method: POST
+    url|re: https?://[^/]+/
+falsepositives:
+- API calls
+- Large form submissions
+id: e7f8a9b0-c1d2-3456-efab-567890123456
+level: high
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.exfiltration
+- attack.t1048
+title: Exfiltration Over Alternative Protocol - HTTP/S Post

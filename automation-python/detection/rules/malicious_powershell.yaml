@@ -1,0 +1,18 @@
+title: Malicious Powershell
+id: 303fed9c-8244-4e91-9938-7c3ac6d2a155
+status: active
+level: high
+author: SOC V2.0
+description: Detects malicious powershell events
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection:
+    msg|re: '(?i)(?:powershell|pwsh).*(?:-enc|\\-EncodedCommand|DownloadString|IEX|Invoke-Expression|frombase64string)'
+  condition: selection
+falsepositives:
+  - Unknown
+tags:
+  - attack.defense_evasion
+  - custom.detection

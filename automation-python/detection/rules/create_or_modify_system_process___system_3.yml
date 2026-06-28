@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects creation of new systemd service units
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - nano
+    - vim
+    - vi
+    - echo
+    - cat
+    path|contains|all:
+    - /etc/systemd/system
+    - /usr/lib/systemd/system
+falsepositives:
+- Authorized service changes
+id: a1b2c3d4-e5f6-7890-abcd-901234567890
+level: high
+logsource:
+  product: linux
+  service: system
+status: test
+tags:
+- attack.persistence
+- attack.t1543
+title: Create or Modify System Process - Systemd Unit

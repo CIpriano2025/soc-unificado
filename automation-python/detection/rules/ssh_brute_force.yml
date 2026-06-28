@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: sshd
+- field: msg
+  op: contains
+  value: Failed password
+name: ssh_brute_force
+severity: high
+source: sigma

@@ -1,0 +1,30 @@
+# SOC V2.0 — golangci-lint configuration
+run:
+  timeout: 2m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - gofmt
+    - goimports
+    - unused
+    - gosec
+    - gosimple
+    - prealloc
+    - durationcheck
+
+linters-settings:
+  gosec:
+    severity: medium
+    confidence: medium
+    excludes:
+      - G101  # Look for hardcoded credentials (relaxed for test files)
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

@@ -1,0 +1,22 @@
+author: SOC V2.0
+description: Detects suspicious shell executions commonly used in attacks
+detection:
+  condition: selection
+  selection:
+    cmdline|re: (curl|wget)\s+(-o|-O|--output)\s+.*\.(sh|py|pl|rb)
+    exe|contains|all:
+    - bash
+    - sh
+    - zsh
+falsepositives:
+- Legitimate software installation scripts
+id: c3d4e5f6-a7b8-9012-cdef-123456789012
+level: high
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.execution
+- attack.t1059
+title: Command and Scripting Interpreter - Suspicious Shell Execution

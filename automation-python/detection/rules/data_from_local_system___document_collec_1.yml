@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects mass collection of documents from the local system
+detection:
+  condition: selection
+  selection:
+    count_files|re: '[5-9][0-9]|1[0-9]{2,}'
+    exe|contains|all:
+    - python
+    - perl
+    - ruby
+    - bash
+    path|re: .*\\.(pdf|doc|docx|xls|xlsx|ppt|pptx|odt|ods|txt|rtf|csv)$
+    timeframe: 60s
+falsepositives:
+- Indexing services
+- Backup operations
+id: b8c9d0e1-f2a3-4567-bcde-678901234567
+level: high
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.collection
+- attack.t1005
+title: Data from Local System - Document Collection

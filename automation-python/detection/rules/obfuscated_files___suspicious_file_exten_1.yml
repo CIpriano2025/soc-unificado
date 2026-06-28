@@ -1,0 +1,23 @@
+author: SOC V2.0
+description: Detects suspicious file extensions commonly used in attacks
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - wget
+    - curl
+    - python
+    - perl
+    path|re: .*\\.(exe|dll|scr|pif|bat|cmd|vbs|ps1|js|jse|vbe|wsf|wsh|msi|msp)
+falsepositives:
+- Legitimate downloads
+id: b2c3d4e5-f6a7-8901-bcde-012345678901
+level: high
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1027
+title: Obfuscated Files - Suspicious File Extensions

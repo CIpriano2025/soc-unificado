@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (rm.*\\.bash_history|history -c|journalctl.*--vacuum|wevtutil.*cl|Clear-EventLog)
+name: clear_traces
+severity: medium
+source: sigma

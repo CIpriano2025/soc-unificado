@@ -1,0 +1,22 @@
+author: SOC V2.0
+description: Detects port scanning activity from internal hosts
+detection:
+  condition: selection
+  selection:
+    count_unique_ports|re: '[5-9][0-9]|1[0-9]{2,}'
+    dest_port|re: ([1-9][0-9]?[0-9]?[0-9]?|1[0-9]{4}|2[0-7][0-9]{3}|28[0-7][0-9]{2}|288[0-9]{2})
+    direction|contains: outbound
+    timeframe: 60s
+falsepositives:
+- Network monitoring tools
+- Security scanners
+id: f8a9b0c1-d2e3-4567-fabc-678901234567
+level: medium
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.discovery
+- attack.t1049
+title: Network Discovery - Port Scan

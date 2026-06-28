@@ -1,0 +1,28 @@
+author: SOC V2.0
+description: Detects creation of hidden files in temporary directories
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - wget
+    - curl
+    - cp
+    - mv
+    - python
+    path|contains|all:
+    - /tmp/.
+    - /dev/shm/.
+    - /var/tmp/.
+    path|re: \\.[a-z]+
+falsepositives:
+- Temporary configuration files
+id: f6a7b8c9-d0e1-2345-fabc-456789012345
+level: high
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1564
+title: Hide Artifacts - Hidden Files in Temp

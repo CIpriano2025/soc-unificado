@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects unusual listening ports (potential backdoor or C2)
+detection:
+  condition: selection
+  selection:
+    port|re: (4444|6666|1337|31337|5555|9001|9002|9999)
+    protocol: tcp
+    state: listening
+falsepositives:
+- Game servers
+- Development servers
+id: b4c5d6e7-f8a9-0123-bcde-234567890123
+level: high
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.command_and_control
+- attack.t1205
+title: Signal Ports - Suspicious Listening Port

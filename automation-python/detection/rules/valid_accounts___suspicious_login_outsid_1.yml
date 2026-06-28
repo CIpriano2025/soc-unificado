@@ -1,0 +1,24 @@
+author: SOC V2.0
+description: Detects successful login events outside typical business hours
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - sshd
+    msg|contains|all:
+    - Accepted password
+    - Accepted publickey
+    time|re: 0[0-5]:.*|2[0-3]:.*
+falsepositives:
+- Administrators working late
+- Automated maintenance tasks
+id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+level: medium
+logsource:
+  product: linux
+  service: auth
+status: test
+tags:
+- attack.initial_access
+- attack.t1078
+title: Valid Accounts - Suspicious Login Outside Business Hours

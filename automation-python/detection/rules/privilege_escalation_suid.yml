@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (?i)(?:chmod\\s+4[7-9]55|chmod\\s+6[7-9]55|chown\\s+root|suid|sgid).*|(?:CVE-\\d{4}-\\d{4,})|privilege.*(?:escal|eleva|aument)
+name: privilege_escalation_suid
+severity: high
+source: sigma

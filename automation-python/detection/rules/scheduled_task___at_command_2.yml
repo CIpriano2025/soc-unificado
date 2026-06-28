@@ -1,0 +1,19 @@
+author: SOC V2.0
+description: Detects use of at command for task scheduling
+detection:
+  condition: selection
+  selection:
+    cmdline|re: (bash|sh|python|perl|wget|curl|nc)
+    exe|contains: at
+falsepositives:
+- Authorized scheduled tasks
+id: a7b8c9d0-e1f2-3456-abcd-567890123456
+level: medium
+logsource:
+  product: linux
+  service: system
+status: test
+tags:
+- attack.execution
+- attack.t1053
+title: Scheduled Task - At Command

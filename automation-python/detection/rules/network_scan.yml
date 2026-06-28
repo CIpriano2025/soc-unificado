@@ -1,0 +1,7 @@
+conditions:
+- field: exe
+  op: contains
+  value: masscan
+name: network_scan_tool
+severity: medium
+source: sigma

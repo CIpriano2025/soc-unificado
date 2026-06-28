@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (scan|nmap|masscan|zmap) detected|STRANGE_ACK|TCP window
+name: port_scan
+severity: medium
+source: sigma

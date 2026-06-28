@@ -1,0 +1,19 @@
+title: Firewall Change
+id: 9399799b-a352-46ad-a95a-18dd23de31dc
+status: active
+level: medium
+author: SOC V2.0
+description: Detects firewall change events
+logsource:
+  product: linux
+  service: syslog
+detection:
+  selection:
+    exe|contains: 'iptables'
+    msg|re: '(-A|-I|-D|-F)'
+  condition: selection
+falsepositives:
+  - Unknown
+tags:
+  - attack.defense_evasion
+  - custom.detection

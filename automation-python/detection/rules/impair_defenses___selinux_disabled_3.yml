@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects attempts to disable SELinux
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - setenforce 0
+    - SELINUX=disabled
+    - selinux=0
+falsepositives:
+- Authorized changes by security team
+id: a3b4c5d6-e7f8-9012-abcd-123456789012
+level: critical
+logsource:
+  product: linux
+  service: system
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1562
+title: Impair Defenses - SELinux Disabled

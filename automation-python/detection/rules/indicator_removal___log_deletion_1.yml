@@ -1,0 +1,33 @@
+author: SOC V2.0
+description: Detects deletion of system logs which indicates cover-up activity
+detection:
+  condition: selection1 or selection2
+  selection1:
+    cmdline|contains|all:
+    - /var/log
+    - /var/log/auth
+    - /var/log/syslog
+    - /var/log/messages
+    exe|contains|all:
+    - rm
+    - shred
+    - truncate
+  selection2:
+    cmdline|contains|all:
+    - journalctl
+    - --rotate
+    - --vacuum
+    - --flush
+falsepositives:
+- Log rotation by system administrator
+- Automated log cleanup scripts
+id: c9d0e1f2-a3b4-5678-cdef-789012345678
+level: high
+logsource:
+  product: linux
+  service: syslog
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1070
+title: Indicator Removal - Log Deletion

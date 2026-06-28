@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects large outbound data transfers (potential exfiltration)
+detection:
+  condition: selection
+  selection:
+    bytes|re: '[0-9]{7,}'
+    direction|contains: outbound
+    protocol: tcp
+falsepositives:
+- Large file uploads
+- Backup operations
+id: d4e5f6a7-b8c9-0123-defa-234567890123
+level: high
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.exfiltration
+- attack.t1041
+title: Exfiltration Over C2 - Large Outbound Transfer

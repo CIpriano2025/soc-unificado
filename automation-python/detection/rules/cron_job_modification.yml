@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: cron
+- field: msg
+  op: re
+  value: BEGIN EDIT|REPLACE|crontab
+name: cron_job_modification
+severity: high
+source: sigma

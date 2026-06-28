@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects manipulation of file attributes to hide files
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - chattr +i
+    - chattr +a
+    - chmod 000
+    - 'chmod 0 '
+    path|contains|all:
+    - /root
+    - /etc
+    - /var/log
+falsepositives:
+- Security hardening
+id: a7b8c9d0-e1f2-3456-abcd-567890123456
+level: high
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1564
+title: Hide Artifacts - File Attributes Manipulation

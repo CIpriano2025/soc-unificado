@@ -1,0 +1,28 @@
+author: SOC V2.0
+description: Detects modification of sudoers file for privilege escalation
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - visudo
+    - nano
+    - vim
+    - vi
+    - echo
+    - tee
+    path|contains|all:
+    - /etc/sudoers
+    - /etc/sudoers.d/
+falsepositives:
+- Authorized sudoers changes
+id: d0e1f2a3-b4c5-6789-defa-890123456789
+level: critical
+logsource:
+  product: linux
+  service: auth
+status: test
+tags:
+- attack.persistence
+- attack.privilege_escalation
+- attack.t1098
+title: Account Manipulation - Sudoers Modification

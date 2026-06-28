@@ -1,0 +1,18 @@
+title: Privilege Escalation Suid
+id: 0820a1b2-c662-47f2-b21d-48aaa923491a
+status: active
+level: high
+author: SOC V2.0
+description: Detects privilege escalation suid events
+logsource:
+  product: linux
+  service: syslog
+detection:
+  selection:
+    msg|re: '(?i)(?:chmod\\s+4[7-9]55|chmod\\s+6[7-9]55|chown\\s+root|suid|sgid).*|(?:CVE-\\d{4}-\\d{4,})|privilege.*(?:escal|eleva|aument)'
+  condition: selection
+falsepositives:
+  - Unknown
+tags:
+  - attack.defense_evasion
+  - custom.detection

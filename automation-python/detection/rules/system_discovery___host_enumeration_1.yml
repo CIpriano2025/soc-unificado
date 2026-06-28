@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects host enumeration commands used in discovery phase
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - uname -a
+    - hostnamectl
+    - cat /etc/os-release
+    - cat /proc/version
+    - lscpu
+    - free -h
+    - df -h
+falsepositives:
+- System administration
+- Monitoring scripts
+id: e7f8a9b0-c1d2-3456-efab-567890123456
+level: low
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.discovery
+- attack.t1082
+title: System Discovery - Host Enumeration

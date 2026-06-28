@@ -1,0 +1,27 @@
+title: FIM - Deleted Critical File
+id: a1b2c3d4-e5f6-7890-abcd-345678901234
+status: active
+level: critical
+author: SOC V2.0
+description: Detects deletion of files in critical system directories
+logsource:
+  product: linux
+  service: fim
+detection:
+  selection:
+    tags|contains|all:
+      - fim
+      - file_monitor
+    msg: deleted
+    exe|contains:
+      - /etc/
+      - /bin/
+      - /sbin/
+  condition: selection
+falsepositives:
+  - Software uninstallation
+  - System cleanup
+tags:
+  - attack.impact
+  - attack.t1561
+  - file_integrity

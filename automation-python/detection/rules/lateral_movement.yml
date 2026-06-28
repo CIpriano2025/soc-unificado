@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (?i)(?:wmic|psexec|schtasks|winrm)\\s+(?:/node|/remote|//)|(?:smb|admin)\\s*(?:share|login).*(?:admin|\\\\\\\\)|anomalous.*(?:rdp|smb|wmi).*(?:outbound|connection)
+name: lateral_movement
+severity: high
+source: sigma

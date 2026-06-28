@@ -1,0 +1,28 @@
+sources:
+  agent_http:
+    type: http_server
+    address: 0.0.0.0:8080
+    encoding: json
+
+sinks:
+  console:
+    type: console
+    inputs: [agent_http]
+    target: stdout
+    encoding:
+      codec: json
+
+  core_api:
+    type: http
+    inputs: [agent_http]
+    uri: http://localhost:8090/api/v1/events/internal
+    encoding:
+      codec: json
+    method: post
+
+  events_file:
+    type: file
+    inputs: [agent_http]
+    path: /var/log/soc/events.jsonl
+    encoding:
+      codec: json

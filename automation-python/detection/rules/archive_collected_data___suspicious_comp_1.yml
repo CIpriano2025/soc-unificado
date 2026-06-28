@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects suspicious file compression for exfiltration
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - /tmp
+    - /dev/shm
+    exe|contains|all:
+    - tar
+    - zip
+    - gzip
+    - 7z
+    - rar
+falsepositives:
+- Backup operations
+id: b6c7d8e9-f0a1-2345-bcde-456789012345
+level: high
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.collection
+- attack.t1560
+title: Archive Collected Data - Suspicious Compression

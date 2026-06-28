@@ -1,0 +1,19 @@
+title: Windows New User
+id: b5effa8e-cc5f-4abe-ac45-cee251846060
+status: active
+level: high
+author: SOC V2.0
+description: Detects windows new user events
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    exe|contains: 'net.exe'
+    msg|contains: 'user /add'
+  condition: selection
+falsepositives:
+  - Unknown
+tags:
+  - attack.defense_evasion
+  - custom.detection

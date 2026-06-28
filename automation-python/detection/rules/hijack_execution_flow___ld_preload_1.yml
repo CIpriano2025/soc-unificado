@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects LD_PRELOAD usage for library injection
+detection:
+  condition: selection
+  selection:
+    env|contains|all:
+    - LD_PRELOAD=
+    exe|contains|all:
+    - bash
+    - sh
+    - python
+    - sudo
+falsepositives:
+- Performance profiling tools
+- Debugging tools
+id: f4a5b6c7-d8e9-0123-fabc-234567890123
+level: critical
+logsource:
+  product: linux
+  service: process
+status: test
+tags:
+- attack.privilege_escalation
+- attack.persistence
+- attack.t1574
+title: Hijack Execution Flow - LD_PRELOAD

@@ -1,0 +1,19 @@
+author: SOC V2.0
+description: Detects masscan execution for large-scale scanning
+detection:
+  condition: selection
+  selection:
+    cmdline|re: --rate=[0-9]{4,}|-p[0-9,-]+
+    exe|contains: masscan
+falsepositives:
+- Security team scanning
+id: a1b2c3d4-e5f6-7890-abcd-901234567890
+level: high
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.discovery
+- attack.t1016
+title: Network Service Scanning - Masscan

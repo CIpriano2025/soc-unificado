@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects suspicious cron job creation
+detection:
+  condition: selection
+  selection:
+    cmdline|re: (wget|curl|bash|python|perl|sh)\\s+(-O|-o|\\||;)
+    exe|contains|all:
+    - crontab
+    - cron
+falsepositives:
+- Backup scripts
+id: f0a1b2c3-d4e5-6789-fabc-890123456789
+level: high
+logsource:
+  product: linux
+  service: system
+status: test
+tags:
+- attack.persistence
+- attack.t1543
+title: Create or Modify System Process - Cron Persistence

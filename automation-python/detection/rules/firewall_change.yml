@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: iptables
+- field: msg
+  op: re
+  value: (-A|-I|-D|-F)
+name: firewall_change
+severity: medium
+source: sigma

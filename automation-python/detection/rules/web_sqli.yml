@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (union.*select|'.*or.*1=1|admin'--)
+name: web_sqli
+severity: critical
+source: sigma

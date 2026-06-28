@@ -1,0 +1,88 @@
+# SOC V2.0 — .gitignore
+
+# Binários compilados — NUNCA versionados
+agent-go/soc-agent-linux
+agent-go/soc-agent-linux-amd64
+agent-go/soc-agent-windows-amd64.exe
+agent-go/soc-agent-windows.exe
+core-api-go/soc-core-api-linux
+core-api-go/core-api-linux
+core-api-go/core-api-windows.exe
+core-api-go/*.exe
+core-api-go/b64chunk_*
+core-api-go/chunk_*
+core-api-go/bin.*
+
+# Agente Windows
+core-api-go/*.exe
+
+# App Binary
+webui-server/soc-webui
+
+# SSH keys
+.ssh/
+*.key
+*.pem
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+automation-python/.venv/
+venv/
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Flutter
+app-flutter/build/
+app-flutter/.dart_tool/
+app-flutter/.packages
+app-flutter/.pub/
+app-flutter/pubspec.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+/logs/
+/var/log/soc/
+
+# Buffer
+agent-buffer.jsonl
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Loki
+/var/lib/loki/
+
+# Docker
+docker-data/
+
+# SQLite temp
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal

@@ -1,0 +1,22 @@
+author: SOC V2.0
+description: Detects multiple failed login attempts in a short timeframe
+detection:
+  condition: selection
+  selection:
+    count_failures|re: '[5-9][0-9]|1[0-9]{2,}'
+    exe|contains: sshd
+    msg|contains|all:
+    - Failed password
+    timeframe: 300s
+falsepositives:
+- User typing wrong password
+id: f8a9b0c1-d2e3-4567-fabc-678901234567
+level: high
+logsource:
+  product: linux
+  service: auth
+status: test
+tags:
+- attack.credential_access
+- attack.t1110
+title: Brute Force - Multiple Failed Logins

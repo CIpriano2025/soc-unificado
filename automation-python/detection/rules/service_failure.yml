@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: Failed to start|failed with result|killed by signal
+name: service_failure
+severity: medium
+source: sigma

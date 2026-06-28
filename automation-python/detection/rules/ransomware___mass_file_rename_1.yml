@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects mass file rename operations common in ransomware
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - mv
+    - rename
+    files|re: .*\.(encrypted|enc|crypt|locked|ransom|ryk|aes|wanna)
+falsepositives:
+- Legitimate bulk rename operations
+id: b6c7d8e9-f0a1-2345-bcde-456789012345
+level: critical
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.impact
+- attack.t1486
+title: Ransomware - Mass File Rename

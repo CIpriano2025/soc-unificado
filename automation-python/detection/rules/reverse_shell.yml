@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: bash -i|/dev/tcp/|/dev/udp/|exec 5<>/dev/tcp|sh -i >& /dev/tcp
+name: reverse_shell
+severity: critical
+source: sigma

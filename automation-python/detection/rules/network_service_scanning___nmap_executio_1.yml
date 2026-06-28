@@ -1,0 +1,23 @@
+author: SOC V2.0
+description: Detects execution of nmap network scanner
+detection:
+  condition: selection
+  selection:
+    cmdline|re: -s[SCVTUPO]|-A|-O|--script
+    exe|contains|all:
+    - nmap
+    - ncat
+    - nc.traditional
+falsepositives:
+- Network administration
+- Security scanning
+id: f0a1b2c3-d4e5-6789-fabc-890123456789
+level: medium
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.discovery
+- attack.t1016
+title: Network Service Scanning - Nmap Execution

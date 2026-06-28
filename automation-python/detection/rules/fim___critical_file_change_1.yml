@@ -1,0 +1,26 @@
+title: FIM - Critical File Change
+id: e7f8c9d0-a1b2-3456-7890-abcdef123456
+status: active
+level: high
+author: SOC V2.0
+description: Detects modification of critical system files via FIM collector
+logsource:
+  product: linux
+  service: fim
+detection:
+  selection:
+    tags|contains|all:
+      - fim
+      - integrity
+    exe|contains|all:
+      - /etc/
+      - /bin/
+  condition: selection
+falsepositives:
+  - Software updates
+  - Package manager operations
+tags:
+  - attack.defense_evasion
+  - attack.t1070
+  - attack.t1503
+  - file_integrity

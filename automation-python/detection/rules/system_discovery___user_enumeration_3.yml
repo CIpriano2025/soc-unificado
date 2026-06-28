@@ -1,0 +1,28 @@
+author: SOC V2.0
+description: Detects user enumeration on the system
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - whoami
+    - id
+    - last
+    - w
+    - users
+    - who
+    - cat /etc/passwd
+    - getent passwd
+    - groups
+    cmdline|re: (ls -la /home|find /home)
+falsepositives:
+- System administration
+id: a9b0c1d2-e3f4-5678-abcd-789012345678
+level: low
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.discovery
+- attack.t1082
+title: System Discovery - User Enumeration

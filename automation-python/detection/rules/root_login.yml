@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: sshd
+- field: msg
+  op: re
+  value: Accepted (password|publickey) for (root|admin)
+name: root_login
+severity: high
+source: sigma

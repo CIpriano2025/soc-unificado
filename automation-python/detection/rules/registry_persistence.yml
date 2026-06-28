@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: reg.exe
+- field: msg
+  op: re
+  value: (CurrentVersion\\\\Run|CurrentVersion\\\\Wow6432Node\\\\Run)
+name: registry_persistence
+severity: high
+source: sigma

@@ -1,0 +1,105 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Servidor alvo"
+        required: true
+        default: "production"
+        type: choice
+        options:
+          - production
+      branch:
+        description: "Branch para deploy"
+        required: true
+        default: main
+        type: string
+
+env:
+  GO_VERSION: "1.21"
+  SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+  SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+  SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+
+jobs:
+  build-agent:
+    name: Build Agent Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - run: GOOS=linux GOARCH=amd64 go build -o soc-agent -ldflags="-s -w" .
+        working-directory: agent-go
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soc-agent
+          path: agent-go/soc-agent
+
+  build-core:
+    name: Build Core API Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - run: GOOS=linux GOARCH=amd64 go build -o soc-core-api -ldflags="-s -w" .
+        working-directory: core-api-go
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soc-core-api
+          path: core-api-go/soc-core-api
+
+  deploy:
+    name: Deploy
+    needs: [build-agent, build-core]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+      - name: Deploy via SSH
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          HOST="$SSH_USER@$SSH_HOST"
+
+          rsync -avz -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            soc-agent/soc-agent "$HOST:/tmp/soc-agent-new"
+
+          rsync -avz -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            soc-core-api/soc-core-api "$HOST:/tmp/soc-core-api-new"
+
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "$HOST" << 'EOF'
+            sudo systemctl stop soc-agent soc-core-api
+            sudo cp /tmp/soc-agent-new /opt/soc/agent/soc-agent
+            sudo cp /tmp/soc-core-api-new /opt/soc/core-api/soc-core-api
+            sudo chmod +x /opt/soc/agent/soc-agent /opt/soc/core-api/soc-core-api
+            sudo systemctl start soc-agent soc-core-api
+            sleep 2
+            systemctl is-active soc-agent soc-core-api
+            echo "Deploy concluido"
+          EOF
+
+  healthcheck:
+    name: Healthcheck
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar health
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
+            "$SSH_USER@$SSH_HOST" \
+            "curl -sf http://localhost:8090/api/v1/health/ready" \
+            && echo "Healthcheck: OK" || echo "Healthcheck: FALHOU"

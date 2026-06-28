@@ -1,0 +1,32 @@
+author: SOC V2.0
+description: Detects execution of suspicious files from temp directories
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - bash
+    - python
+    - perl
+    - ruby
+    path|contains|all:
+    - /tmp
+    - /dev/shm
+    - /var/tmp
+    path|endswith|all:
+    - .sh
+    - .py
+    - .pl
+    - .rb
+falsepositives:
+- Temporary build scripts
+- Package managers
+id: c1d2e3f4-a5b6-7890-cdef-901234567890
+level: high
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.execution
+- attack.t1204
+title: User Execution - Suspicious File Execution

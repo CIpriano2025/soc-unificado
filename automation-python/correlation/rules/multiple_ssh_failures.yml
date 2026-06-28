@@ -1,0 +1,6 @@
+name: multiple_ssh_failures
+severity: critical
+source_rule: ssh_brute_force
+group_by: ip
+window: 300
+threshold: 5

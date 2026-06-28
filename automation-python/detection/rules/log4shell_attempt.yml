@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (\\$\\{jndi|jndi:ldap|jndi:rmi|jndi:dns)
+name: log4shell_attempt
+severity: critical
+source: sigma

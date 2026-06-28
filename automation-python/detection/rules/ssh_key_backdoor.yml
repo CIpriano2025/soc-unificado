@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (authorized_keys|\\.ssh/id_rsa|ssh-rsa AAA)
+name: ssh_key_backdoor
+severity: critical
+source: sigma

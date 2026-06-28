@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (\\.\\./|\\.\\.\\\\|%2e%2e%2f|%2e%2e\\\\)
+name: web_path_traversal
+severity: high
+source: sigma

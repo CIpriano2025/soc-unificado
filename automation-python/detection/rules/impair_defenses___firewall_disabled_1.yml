@@ -1,0 +1,31 @@
+author: SOC V2.0
+description: Detects attempts to disable or stop firewall services
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - stop
+    - disable
+    - flush
+    exe|contains|all:
+    - systemctl
+    - service
+    - ufw
+    - iptables
+    target|contains|all:
+    - ufw
+    - iptables
+    - firewalld
+    - nftables
+falsepositives:
+- Authorized firewall maintenance
+id: e1f2a3b4-c5d6-7890-efab-901234567890
+level: critical
+logsource:
+  product: linux
+  service: system
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1562
+title: Impair Defenses - Firewall Disabled

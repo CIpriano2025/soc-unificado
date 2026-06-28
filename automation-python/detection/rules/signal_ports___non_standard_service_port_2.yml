@@ -1,0 +1,27 @@
+author: SOC V2.0
+description: Detects services running on non-standard ports
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - python
+    - perl
+    - nc
+    - ncat
+    - node
+    - socat
+    port|re: '[1-9][0-9]{3,4}'
+    state: listening
+falsepositives:
+- Application servers
+- Development services
+id: c5d6e7f8-a9b0-1234-cdef-345678901234
+level: medium
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.command_and_control
+- attack.t1205
+title: Signal Ports - Non-Standard Service Port

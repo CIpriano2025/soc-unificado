@@ -1,0 +1,24 @@
+author: SOC V2.0
+description: Detects base64 encoded commands often used in attacks
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - base64
+    - -d
+    - sh
+    - bash
+falsepositives:
+- Some automation scripts
+id: d4e5f6a7-b8c9-0123-defa-234567890123
+level: critical
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.execution
+- attack.t1059
+- attack.defense_evasion
+- attack.t1027
+title: Command and Scripting Interpreter - Encoded Command

@@ -1,0 +1,30 @@
+author: SOC V2.0
+description: Detects DNS over HTTPS which may bypass security monitoring
+detection:
+  condition: selection
+  selection:
+    dest_ip|contains|all:
+    - 8.8.8.8
+    - 8.8.4.4
+    - 1.1.1.1
+    - 9.9.9.9
+    dest_port|eq: 443
+    process|contains|all:
+    - curl
+    - wget
+    - python
+    - go
+falsepositives:
+- System updates
+- Developer tools
+id: d2e3f4a5-b6c7-8901-defa-012345678901
+level: medium
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.command_and_control
+- attack.t1090
+- attack.t1572
+title: Proxy - DNS over HTTPS

@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: sudo
+- field: msg
+  op: re
+  value: authentication failure|NOT AUTHORIZED|user NOT in sudoers
+name: sudo_escalation
+severity: medium
+source: sigma

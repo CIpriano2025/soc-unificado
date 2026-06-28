@@ -1,0 +1,29 @@
+author: SOC V2.0
+description: Detects suspicious email attachments
+detection:
+  condition: selection
+  selection:
+    attachment_extension|contains|all:
+    - .exe
+    - .scr
+    - .bat
+    - .cmd
+    - .vbs
+    - .ps1
+    - .js
+    - .jar
+    - .docm
+    - .xlsm
+    attachment_size|re: '[0-9]{6,}'
+falsepositives:
+- Business file sharing
+id: b4c5d6e7-f8a9-0123-bcde-234567890123
+level: high
+logsource:
+  product: linux
+  service: email
+status: test
+tags:
+- attack.initial_access
+- attack.t1566
+title: Phishing - Suspicious Email Attachment

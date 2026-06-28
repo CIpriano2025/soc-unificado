@@ -1,0 +1,19 @@
+author: SOC V2.0
+description: Detects exploitation attempts of CVE-2021-3156 sudo heap overflow
+detection:
+  condition: selection
+  selection:
+    cmdline|contains: \
+    exe|contains: sudoedit
+falsepositives:
+- None known
+id: a7b8c9d0-e1f2-3456-abcd-567890123456
+level: critical
+logsource:
+  product: linux
+  service: auth
+status: test
+tags:
+- attack.privilege_escalation
+- attack.t1548
+title: Abuse Elevation Control - CVE-2021-3156 Sudo Exploitation

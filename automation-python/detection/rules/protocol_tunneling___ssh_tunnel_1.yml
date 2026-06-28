@@ -1,0 +1,25 @@
+author: SOC V2.0
+description: Detects creation of SSH tunnels for C2 communication
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - ssh -L
+    - ssh -R
+    - ssh -D
+    - ssh -NL
+    - ssh -NR
+    cmdline|re: '[0-9]{4,5}:'
+falsepositives:
+- Authorized SSH tunneling
+- Database connections
+id: f2a3b4c5-d6e7-8901-fabc-012345678901
+level: high
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.command_and_control
+- attack.t1572
+title: Protocol Tunneling - SSH Tunnel

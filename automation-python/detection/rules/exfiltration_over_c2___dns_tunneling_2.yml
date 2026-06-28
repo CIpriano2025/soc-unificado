@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects potential DNS tunneling via high query volume
+detection:
+  condition: selection
+  selection:
+    protocol: dns
+    queries_per_second|re: '[5-9]|1[0-9]'
+    query_length|re: '[5-9][0-9]|1[0-9][0-9]'
+falsepositives:
+- DNS resolvers with high traffic
+id: e5f6a7b8-c9d0-1234-efab-345678901234
+level: high
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.exfiltration
+- attack.t1041
+- attack.t1572
+title: Exfiltration Over C2 - DNS Tunneling

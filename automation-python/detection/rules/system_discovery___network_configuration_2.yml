@@ -1,0 +1,26 @@
+author: SOC V2.0
+description: Detects network reconnaissance commands
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - ip addr
+    - ifconfig
+    - ip route
+    - route -n
+    - netstat -
+    - ss -tlnp
+    - cat /etc/hosts
+    - cat /etc/resolv.conf
+falsepositives:
+- Network troubleshooting
+id: f8a9b0c1-d2e3-4567-fabc-678901234567
+level: low
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.discovery
+- attack.t1082
+title: System Discovery - Network Configuration

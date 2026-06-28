@@ -1,0 +1,21 @@
+author: SOC V2.0
+description: Detects SOCKS proxy setup via SSH
+detection:
+  condition: selection
+  selection:
+    cmdline|contains|all:
+    - ssh -D
+    - ssh -ND
+    cmdline|re: '[0-9]{4,5}'
+falsepositives:
+- Authorized proxy setup
+id: a3b4c5d6-e7f8-9012-abcd-123456789012
+level: high
+logsource:
+  product: linux
+  service: shell
+status: test
+tags:
+- attack.command_and_control
+- attack.t1572
+title: Protocol Tunneling - SOCKS Proxy

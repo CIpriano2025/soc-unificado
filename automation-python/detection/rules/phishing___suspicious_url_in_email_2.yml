@@ -1,0 +1,18 @@
+author: SOC V2.0
+description: Detects suspicious URLs in email communications
+detection:
+  condition: selection
+  selection:
+    url|re: https?://[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}:[0-9]{4,5}/
+falsepositives:
+- Links to internal services
+id: c5d6e7f8-a9b0-1234-cdef-345678901234
+level: high
+logsource:
+  product: linux
+  service: email
+status: test
+tags:
+- attack.initial_access
+- attack.t1566
+title: Phishing - Suspicious URL in Email

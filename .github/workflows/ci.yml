@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  SOC_API_KEY: ci-test-key
+  CORE_API_URL: http://localhost:8090
+
+jobs:
+  agent-go:
+    name: Agent Go
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache: true
+      - run: go vet ./...
+      - run: go build ./...
+      - run: go test -v -count=1 ./...
+
+  core-api-go:
+    name: Core API Go
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core-api-go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache: true
+      - run: go vet ./...
+      - run: go build ./...
+      - run: go test -v -count=1 ./...
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: automation-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install pyyaml ruff pytest
+      - run: ruff check .
+      - run: python -m pytest -v
+
+  lint-go:
+    name: Lint Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache: true
+      - uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          working-directory: agent-go
+      - uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          working-directory: core-api-go
+
+  scripts:
+    name: Audit Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/skill-auditor.py .opencode/skills/
+      - run: python scripts/audit-report.py
+
+  build-summary:
+    name: Summary
+    if: always()
+    needs: [agent-go, core-api-go, python, lint-go, scripts]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "## Resultado da pipeline" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Agent Go | ${{ needs.agent-go.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Core API Go | ${{ needs.core-api-go.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Python | ${{ needs.python.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Lint Go | ${{ needs.lint-go.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Audit Scripts | ${{ needs.scripts.result }} |" >> $GITHUB_STEP_SUMMARY

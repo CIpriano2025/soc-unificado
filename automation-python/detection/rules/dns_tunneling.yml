@@ -1,0 +1,7 @@
+conditions:
+- field: msg
+  op: re
+  value: (?i)(?:nslookup|dig)\\s+.*(?:\\.\\w{20,}|exfiltra|tunnel)|TXT\\s+.*long|dns.*(?:exfil|tunnel)
+name: dns_tunneling
+severity: high
+source: sigma

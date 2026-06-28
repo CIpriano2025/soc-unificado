@@ -1,0 +1,27 @@
+author: SOC V2.0
+description: Detects system binaries executed from non-standard paths
+detection:
+  condition: selection
+  selection:
+    exe|contains|all:
+    - systemd
+    - cron
+    - sshd
+    - nginx
+    - apache
+    path|contains|all:
+    - /tmp
+    - /dev/shm
+    - /var/tmp
+falsepositives:
+- None known
+id: c1d2e3f4-a5b6-7890-cdef-901234567890
+level: critical
+logsource:
+  product: linux
+  service: auditd
+status: test
+tags:
+- attack.defense_evasion
+- attack.t1036
+title: Masquerading - Legitimate Name in Wrong Location

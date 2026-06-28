@@ -1,0 +1,10 @@
+conditions:
+- field: exe
+  op: contains
+  value: net.exe
+- field: msg
+  op: re
+  value: (localgroup|group).*/add
+name: windows_group_change
+severity: high
+source: sigma

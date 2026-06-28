@@ -1,0 +1,30 @@
+author: SOC V2.0
+description: Detects connections to TOR network
+detection:
+  condition: selection
+  selection:
+    dest_ip|contains|all:
+    - 88.198.
+    - 185.220.
+    - 5.9.
+    - 37.218.
+    - 91.121.
+    - 178.32.
+    - 171.25.
+    - 77.247.
+    - 154.127.
+    - 212.129.
+    dest_port|eq: 443
+    direction|contains: outbound
+falsepositives:
+- Legitimate TOR usage
+id: c1d2e3f4-a5b6-7890-cdef-901234567890
+level: medium
+logsource:
+  product: linux
+  service: network
+status: test
+tags:
+- attack.command_and_control
+- attack.t1090
+title: Proxy - TOR Connection

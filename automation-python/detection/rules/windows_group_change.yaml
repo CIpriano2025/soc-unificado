@@ -1,0 +1,19 @@
+title: Windows Group Change
+id: 10e74474-62d2-49f8-bc5d-b417bdb19c4a
+status: active
+level: high
+author: SOC V2.0
+description: Detects windows group change events
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    exe|contains: 'net.exe'
+    msg|re: '(localgroup|group).*/add'
+  condition: selection
+falsepositives:
+  - Unknown
+tags:
+  - attack.defense_evasion
+  - custom.detection
