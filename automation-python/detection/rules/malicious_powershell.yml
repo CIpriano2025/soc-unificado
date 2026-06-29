@@ -1,7 +1,0 @@
-conditions:
-- field: msg
-  op: re
-  value: (?i)(?:powershell|pwsh).*(?:-enc|\\-EncodedCommand|DownloadString|IEX|Invoke-Expression|frombase64string)
-name: malicious_powershell
-severity: high
-source: sigma

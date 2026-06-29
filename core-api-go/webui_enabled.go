@@ -30,6 +30,10 @@ func injectAPIKey(root fs.FS) http.Handler {
 	if apiKey == "" {
 		apiKey = os.Getenv("API_KEY")
 	}
+	apiURL := os.Getenv("SOC_API_URL")
+	if apiURL == "" {
+		apiURL = "http://localhost:8090"
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "index.html" || r.URL.Path == "/index.html" || r.URL.Path == "" || r.URL.Path == "/" {
 			data, err := fs.ReadFile(root, "index.html")
@@ -38,7 +42,7 @@ func injectAPIKey(root fs.FS) http.Handler {
 				return
 			}
 			html := string(data)
-			html = strings.ReplaceAll(html, "</head>", "<script>window.__API_KEY__='"+apiKey+"';</script></head>")
+			html = strings.ReplaceAll(html, "</head>", "<script>window.__API_URL__='"+strings.TrimRight(apiURL, "/")+"';window.__API_KEY__='"+apiKey+"';</script></head>")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			w.Write([]byte(html))
 			return

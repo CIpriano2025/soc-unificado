@@ -5,7 +5,7 @@ Sem IA em decisões de segurança. Sem Docker. Sem dependências pesadas. ~200MB
 
 ```
 ✅ 141 testes automatizados passando
-✅ 87 regras Sigma com 1 correlação
+✅ 40 regras Sigma com 1 correlação
 ✅ 7 serviços systemd com hardening
 ✅ Rate limit: 30 req/s/IP | UFW firewall
 ✅ Approval gate: evita bloqueios acidentais

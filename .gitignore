@@ -81,6 +81,11 @@ __pycache__/
 # Docker
 docker-data/
 
+# Node / npm (PonyTail plugin, not project deps)
+node_modules/
+package.json
+package-lock.json
+
 # SQLite temp
 *.db
 *.db-journal

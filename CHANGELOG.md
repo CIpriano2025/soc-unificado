@@ -15,7 +15,7 @@
 - **`scripts/uninstall.sh`**: Rollback seguro (modo normal + --purge)
 - **Systemd units**: Loki, Vector, Grafana, soc-{core-api,agent,detection,playbook} — hardening (`NoNewPrivileges`, `PrivateTmp`, `MemoryMax`, `CPUQuota`, `LimitNOFILE`)
 - **Crash-safe writes**: store.go usa write-to-temp + rename (evita corrupção em queda de energia)
-- README atualizado: 87 regras Sigma, 116 testes, pipeline real (Loki), serviços
+- README atualizado: 40 regras Sigma, 116 testes, pipeline real (Loki), serviços
 
 ### Status atual
 - **Go**: `go vet` ✓ `go build` ✓ `go test` 30/30 ✓

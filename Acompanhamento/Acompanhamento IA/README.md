@@ -39,7 +39,7 @@ tags: [soc-v2, acompanhamento, indice]
 ## 🔗 Links para o Projeto
 
 - [Estrutura da Equipe](../../TEAM_STRUCTURE.md)
-- [Constituição dos Agentes](../../docs/CONSTITUTION.md)
+- [Constituição dos Agentes](../../AGENTS.md)
 - [Fluxos de Trabalho](../../docs/WORKFLOWS.md)
 - [Definition of Done](../../docs/DOD.md)
 - [Orquestrador (LangGraph)](../../docs/ORCHESTRATOR_SPEC.md)
